@@ -1,6 +1,6 @@
 {
   "name": "dsh-newapi-pricing",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "DeepSeek Harness (DSH) New-API 全功能控制台插件：中转站定价与24h可用率、11路官方榜单选型、模型验真防混流与免重启热同步配置 | New-API control plane, 11-benchmark advisor, identity check & hot DSH auto-config.",
   "type": "module",
   "license": "MIT",

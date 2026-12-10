@@ -4,7 +4,7 @@
   <p><b>A full-featured New-API control plane, 11-benchmark cost-aware model advisor, identity verifier, and automated DSH configurator for DeepSeek Harness</b></p>
   <p>
     <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="DSH Version" src="https://img.shields.io/badge/DSH-%3E%3D0.2.0--rc.2-4D6BFE?style=flat-square" /></a>
-    <img alt="Plugin Version" src="https://img.shields.io/badge/version-0.7.0-10B981?style=flat-square" />
+    <a href="https://www.npmjs.com/package/dsh-newapi-pricing"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-newapi-pricing?style=flat-square&color=10B981" /></a>
     <img alt="Node.js" src="https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white" />
     <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" /></a>
   </p>
@@ -66,22 +66,22 @@ Registers the `newapi-model-advisor` skill directly into DSH's runtime `skills` 
 
 ## Installation
 
-### Option 1: Install from Release Tarball (Recommended)
+### Option 1: Install from npm (Recommended)
 
 ```bash
-# Replace <PROFILE> with your active DSH profile, e.g. desktop or web
+# Replace desktop with your active DSH profile, e.g. desktop or web
+dsh plugin --profile desktop add dsh-newapi-pricing
+```
+
+### Option 2: Install from GitHub Release Tarball
+
+```bash
 dsh plugin --profile desktop add https://github.com/KawaiiSparkle/dsh-newapi-pricing/releases/latest/download/dsh-newapi-pricing.tgz
 ```
 
-Or install from a local tarball:
-
-```bash
-dsh plugin --profile desktop add /path/to/dsh-newapi-pricing-0.7.0.tgz
-```
-
-### Option 2: Install in the DSH Web UI
+### Option 3: Install in the DSH Web UI
 1. Open **Settings → Plugins → Add Plugin** (or **Plugin Manager**).
-2. Paste the repository URL or release `.tgz` URL and install.
+2. Enter `dsh-newapi-pricing` (or paste the release `.tgz` URL) and install.
 3. Open the **New-API 全功能控制台** tab in Settings / Sidebar.
 
 > Default configuration via [`cordis.patch.yml`](./cordis.patch.yml):

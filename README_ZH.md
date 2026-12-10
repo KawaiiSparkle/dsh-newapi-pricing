@@ -4,7 +4,7 @@
   <p><b>DeepSeek Harness (DSH) 专用 New-API 全功能控制台：11 路官方榜单选型 · 模型验真防混流 · DSH 热配置全自动管家</b></p>
   <p>
     <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="DSH 版本要求" src="https://img.shields.io/badge/DSH-%3E%3D0.2.0--rc.2-4D6BFE?style=flat-square" /></a>
-    <img alt="插件版本" src="https://img.shields.io/badge/version-0.7.0-10B981?style=flat-square" />
+    <a href="https://www.npmjs.com/package/dsh-newapi-pricing"><img alt="npm 版本" src="https://img.shields.io/npm/v/dsh-newapi-pricing?style=flat-square&color=10B981" /></a>
     <img alt="Node.js" src="https://img.shields.io/badge/Node.js-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white" />
     <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square" /></a>
   </p>
@@ -66,22 +66,22 @@
 
 ## 安装方式
 
-### 方式一：通过 DSH CLI 安装（推荐）
+### 方式一：通过 npm 一键安装（推荐）
 
 ```bash
 # 将 desktop 替换为你当前使用的 profile（如 desktop 或 web）
+dsh plugin --profile desktop add dsh-newapi-pricing
+```
+
+### 方式二：通过 GitHub Release 安装
+
+```bash
 dsh plugin --profile desktop add https://github.com/KawaiiSparkle/dsh-newapi-pricing/releases/latest/download/dsh-newapi-pricing.tgz
 ```
 
-或从本地构建包安装：
-
-```bash
-dsh plugin --profile desktop add /path/to/dsh-newapi-pricing-0.7.0.tgz
-```
-
-### 方式二：在 DSH 界面安装
+### 方式三：在 DSH 界面安装
 1. 打开 **设置 → 插件 → 添加插件**（或插件管理页）。
-2. 填入仓库地址或 Release `.tgz` 下载链接完成安装。
+2. 输入 `dsh-newapi-pricing`（或填入 Release `.tgz` 下载链接）完成安装。
 3. 安装后在设置或插件详情页即可打开 **New-API 全功能控制台**。
 
 > 默认配置模板（[`cordis.patch.yml`](./cordis.patch.yml)）：
