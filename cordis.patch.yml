@@ -1,0 +1,6 @@
+- insert:
+    - id: dsh-newapi-pricing
+      name: dsh-newapi-pricing
+      config:
+        defaultSiteUrl: https://s3.ink
+        requestTimeoutMs: 15000

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-newapi-pricing",
+  "version": "0.7.0",
+  "description": "DeepSeek Harness plugin for new-api (Steve3184/new-api & s3.ink): auto-reuse DSH provider keys, check balance, inspect /pricing availability, rank models across 11 official benchmarks, verify model identity, and hot-sync DSH providers & default models.",
+  "type": "module",
+  "license": "MIT",
+  "author": "KawaiiSparkle",
+  "homepage": "https://github.com/KawaiiSparkle/dsh-newapi-pricing#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KawaiiSparkle/dsh-newapi-pricing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KawaiiSparkle/dsh-newapi-pricing/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "new-api",
+    "one-api",
+    "llm",
+    "llm-benchmark",
+    "ai-agents",
+    "pricing"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README_ZH.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

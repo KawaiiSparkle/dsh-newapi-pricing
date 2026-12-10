@@ -1,0 +1,9 @@
+node_modules/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+secrets.json
+benchmarks-cache*.json
+models-dev-cache.json
