@@ -1,0 +1,67 @@
+name: Publish to npm & GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run syntax & pack check without publishing'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Syntax check all JS modules
+        run: |
+          for f in index.js client.js lib/*.js; do
+            node --check "$f"
+          done
+
+      - name: Pack npm tarball
+        run: |
+          npm pack
+          ls -lh *.tgz
+
+      - name: Publish to npm
+        if: ${{ !inputs.dry_run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "Hint: Attempting npm publish via Trusted Publishing (OIDC). For the first publish, set secrets.NPM_TOKEN in GitHub Repository Settings."
+            npm publish --access public --provenance
+          else
+            npm publish --access public --provenance
+          fi
+
+      - name: Update GitHub Release assets on tag push
+        if: ${{ startsWith(github.ref, 'refs/tags/v') && !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          TGZ=$(ls -1 dsh-newapi-pricing-*.tgz | head -n 1)
+          cp "$TGZ" dsh-newapi-pricing.tgz
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$TGZ" dsh-newapi-pricing.tgz --clobber
+          else
+            gh release create "$TAG" "$TGZ" dsh-newapi-pricing.tgz --generate-notes --title "$TAG"
+          fi
