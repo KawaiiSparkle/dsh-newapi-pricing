@@ -17,6 +17,10 @@
 
 **dsh-newapi-pricing** 将任何基于 [new-api](https://github.com/QuantumNous/new-api) 或 [Steve3184/new-api](https://github.com/Steve3184/new-api) 的中转站，深度整合为 **DeepSeek Harness (DSH)** 内的「**第二网页端 + 全自动模型配置管家**」。
 
+> 本项目授权 DSH Plugin（https://dsh-plugin.org/）收录本仓库，并在该站展示插件信息
+
+
+
 无需再在中转站后台、第三方评测榜单和 `cordis.patch.yml` 之间反复切换：你可以在 DSH 内一站式查看实时分组价格与 24 小时可用率、联合 **11 路国际官方榜单**按任务难度挑选高性价比 Driver 模型、检测低价通道是否存在**别名替换或混流掺水**，并一键将模型列表、元数据与密钥**热写入 DSH（无需重启即刻生效）**。
 
 ---
