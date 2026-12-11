@@ -16,7 +16,7 @@
 ---
 
 **dsh-newapi-pricing** turns any [new-api](https://github.com/QuantumNous/new-api) / [Steve3184/new-api](https://github.com/Steve3184/new-api) relay station into a first-class, deeply integrated **"Second Web UI + Automated Model Ops"** inside **DeepSeek Harness (DSH)**.
-
+> This project authorizes [DSH Plugin](https://dsh-plugin.org) to list this repository and display its plugin information on the site.
 Instead of jumping back and forth between relay dashboards, leaderboard websites, and `cordis.patch.yml`, you can inspect live pricing & 24h availability, rank models against **11 official international leaderboards**, verify whether a cheap channel silently swaps or mixes models, and **hot-sync providers, models, metadata, and API keys directly into DSH** without restarting.
 
 ---
